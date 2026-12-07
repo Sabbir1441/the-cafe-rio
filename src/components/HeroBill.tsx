@@ -78,8 +78,9 @@ export default function HeroBill({ locale }: { locale: Locale }) {
 
         {/* The bill */}
         <div className="relative md:col-span-5 md:self-end md:pt-4">
-          <Seal locale={locale} className="bill-seal absolute -left-3 -top-3 z-30 h-[108px] w-[108px] md:-left-16 md:top-10 md:h-[clamp(120px,19vh,180px)] md:w-[clamp(120px,19vh,180px)] lg:-left-20" />
-          <div className="bill-col relative mx-auto max-w-[300px] md:max-w-[min(380px,44vh)]">
+          <div className="bill-col relative mx-auto max-w-[300px] md:max-w-[min(400px,54vh)]">
+            {/* Pinned to the receipt itself, so it stays on the paper's top-left corner at any size. */}
+            <Seal locale={locale} className="bill-seal absolute -left-9 -top-2 z-30 h-[104px] w-[104px] md:-left-[clamp(64px,10vh,96px)] md:top-[6%] md:h-[clamp(130px,22vh,180px)] md:w-[clamp(130px,22vh,180px)]" />
             <Receipt locale={locale} />
           </div>
         </div>

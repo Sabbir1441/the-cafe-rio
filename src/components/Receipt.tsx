@@ -84,7 +84,7 @@ export default function Receipt({ locale }: { locale: Locale }) {
         <div ref={paper} className="receipt relative origin-top bg-[#fbf8f2] text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.7)]">
           <div className="px-4 pb-3 pt-5 text-center md:px-6 md:pt-7">
             <img src="/brand/logo-dark.png" alt="" className="mx-auto h-5 w-auto md:h-7" />
-            <p className="mt-2 font-receipt text-[10px] uppercase tracking-[.18em] text-stone md:text-[11px]">Unlimited Buffet · Dhaka</p>
+            <p className="mt-2 whitespace-nowrap font-receipt text-[10px] uppercase tracking-[.16em] text-stone md:text-[11px] md:tracking-[.14em]">Unlimited Buffet · Dhaka</p>
             <div className="mt-3 flex justify-between font-receipt text-[10.5px] text-stone md:text-[11.5px]">
               <span>{stamp || " "}</span>
               <span>{day === null ? " " : d.days[day]}</span>
