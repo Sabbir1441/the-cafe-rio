@@ -266,7 +266,79 @@
   .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-red); transform: scaleX(0); transform-origin: 0 50%; }
 
   /* Preloader: the front door (every home load, first page elsewhere). */
-  .preloader { position: fixed; inset: 0; z-index: 100; perspective: 1800px; overflow: hidden; cursor: pointer; }
+  .preloader { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; }
+  .pl-scene {
+    --ow: min(84vw, 52vh); --oh: calc(var(--ow) / .74);
+    --ol: calc(50vw - var(--ow) / 2); --ot: calc(85vh - var(--oh));
+    position: absolute; inset: 0; transform-origin: 50vw calc(var(--ot) + var(--oh) * .55); will-change: transform;
+  }
+  /* Wall with the doorway cut out, so the page shows through once the doors open. */
+  .pl-wall {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse calc(var(--ow) * 1.3) 70vh at 50vw 0, rgba(255, 214, 165, .2), transparent 70%),
+      url(/textures/plaster.svg),
+      linear-gradient(180deg, #2a221d, #1d1714 85vh);
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      var(--ol) var(--ot), calc(var(--ol) + var(--ow)) var(--ot), calc(var(--ol) + var(--ow)) calc(var(--ot) + var(--oh)), var(--ol) calc(var(--ot) + var(--oh)), var(--ol) var(--ot));
+  }
+  .pl-floor {
+    position: absolute; left: 0; right: 0; top: 85vh; bottom: 0;
+    background: radial-gradient(ellipse calc(var(--ow) * .9) 9vh at 50vw 0, rgba(255, 200, 140, .12), transparent 70%), linear-gradient(180deg, #120d0b, #080605);
+    border-top: 1px solid rgba(255, 230, 200, .06);
+  }
+  .pl-mat {
+    position: absolute; top: calc(85vh + 1.2vh); left: calc(50vw - var(--ow) * .36); width: calc(var(--ow) * .72); height: 2.6vh;
+    background: repeating-linear-gradient(90deg, #1d1814 0 2px, #171310 2px 4px); border-radius: 2px; box-shadow: 0 6px 14px rgba(0, 0, 0, .6);
+  }
+  /* Architrave around the opening. */
+  .pl-frame {
+    position: absolute; left: calc(var(--ol) - 18px); top: calc(var(--ot) - 18px); width: calc(var(--ow) + 36px); height: calc(var(--oh) + 18px);
+    border: 18px solid transparent; border-bottom: 0;
+    border-image: url(/textures/wood.svg) 30 / 18px / 0 stretch;
+    background: transparent; outline: 1px solid rgba(0, 0, 0, .5);
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 180, .07), 0 0 40px rgba(0, 0, 0, .55);
+  }
+  .pl-frame::before { content: ""; position: absolute; inset: -18px -18px 0; border: 18px solid #3a2416; border-bottom: 0; mix-blend-mode: multiply; pointer-events: none; }
+  .pl-opening { position: absolute; left: var(--ol); top: var(--ot); width: var(--ow); height: var(--oh); perspective: calc(var(--ow) * 2.6); }
+  .pl-light {
+    position: absolute; left: var(--ol); top: var(--ot); width: var(--ow); height: var(--oh); opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(255, 205, 150, .55), rgba(255, 170, 105, .18) 55%, transparent 80%);
+  }
+  .pl-door {
+    position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d;
+    background: url(/textures/wood.svg) center / cover, linear-gradient(90deg, #4a2c1a, #5a3620 50%, #4a2c1a);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55), inset 0 0 22px rgba(0, 0, 0, .45);
+  }
+  .pl-left { left: 0; transform-origin: 0 50%; }
+  .pl-right { right: 0; transform-origin: 100% 50%; }
+  .pl-right > .pl-panel, .pl-right > .pl-pull { transform: scaleX(-1); }
+  .pl-panel { position: absolute; left: 15%; right: 11%; box-shadow: inset 2px 2px 0 rgba(255, 225, 190, .09), inset -2px -2px 0 rgba(0, 0, 0, .45), 0 0 0 5px rgba(0, 0, 0, .14), 1px 1px 0 6px rgba(255, 220, 180, .05); }
+  .pl-right > .pl-panel { left: 11%; right: 15%; }
+  .pl-glass {
+    top: 7%; height: 54%; overflow: hidden; border: 4px solid #2a170d;
+    background:
+      linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, .07) 33%, transparent 46%),
+      radial-gradient(circle at 26% 30%, rgba(255, 196, 128, .55), transparent 16%),
+      radial-gradient(circle at 74% 44%, rgba(255, 176, 96, .42), transparent 14%),
+      radial-gradient(circle at 46% 78%, rgba(255, 210, 160, .3), transparent 20%),
+      radial-gradient(ellipse at 50% 40%, #5a3a24, #24150d 75%);
+  }
+  .pl-emblem { position: absolute; left: 50%; top: 22%; width: 34%; transform: translateX(-50%); opacity: .9; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+  .pl-glint { position: absolute; top: -10%; bottom: -10%; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent); transform: translateX(-160%) skewX(-12deg); }
+  .pl-low { top: 66%; height: 27%; }
+  /* Brass pull bar on the meeting edge. */
+  .pl-pull {
+    position: absolute; top: 34%; height: 30%; right: 5%; width: 7px; border-radius: 4px;
+    background: linear-gradient(90deg, #6e5124, #e2c27e 35%, #b8925a 55%, #5d431c);
+    box-shadow: 3px 0 4px rgba(0, 0, 0, .5), 0 -9px 0 -2px #8b6b38, 0 9px 0 -2px #8b6b38;
+  }
+  .pl-right > .pl-pull { right: auto; left: 5%; }
+  /* Door thickness, seen as it swings. */
+  .pl-edge { position: absolute; top: 0; bottom: 0; width: 16px; background: linear-gradient(90deg, #2e1b10, #4a2c1a); }
+  .pl-left > .pl-edge { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+  .pl-right > .pl-edge { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+  .pl-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   html.seen .preloader, html:not(.js) .preloader { display: none; }
 
   /* Page transition curtain. */
