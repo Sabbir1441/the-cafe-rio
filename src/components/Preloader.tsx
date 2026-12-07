@@ -44,24 +44,23 @@ export default function Preloader({ locale }: { locale: Locale }) {
     // Beat 1: logo and loading bar.
     tl.from(q(".pl-logo"), { yPercent: 40, opacity: 0, duration: 0.8, ease: "expo.out" }, 0.1)
       .fromTo(q(".pl-bar"), { scaleX: 0 }, { scaleX: 1, duration: 1.15, ease: "power2.inOut" }, 0.25)
-      .to(q(".pl-intro"), { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 1.5)
-      // Beat 2: standing at the door. A glint crosses the glass, a small step forward.
-      .fromTo(q(".pl-glint"), { xPercent: -160 }, { xPercent: 260, duration: 1.1, ease: "power2.inOut" }, 1.75)
-      .to(q(".pl-scene"), { scale: 1.05, duration: 0.9, ease: "power1.inOut" }, 1.8)
-      // The doors swing in.
-      .to(q(".pl-left"), { rotateY: 96, duration: 1.6, ease: "power2.inOut" }, 2.45)
-      .to(q(".pl-right"), { rotateY: -96, duration: 1.6, ease: "power2.inOut" }, 2.45)
-      .to(q(".pl-shade"), { opacity: 0.75, duration: 1.4, ease: "power1.in" }, 2.5)
-      .fromTo(q(".pl-light"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 2.6)
-      .to(q(".pl-light"), { opacity: 0, duration: 0.9, ease: "power2.in" }, 3.5)
-      // Walk through.
-      .to(q(".pl-scene"), { scale: push, duration: 1.45, ease: "power3.in" }, 2.85)
-      .to(q(".pl-scene"), { opacity: 0, duration: 0.3, ease: "none" }, 4.0)
-      .add(ready, 3.6);
-    if (hero) tl.fromTo(hero, { scale: 1.12, transformOrigin: "50% 40%" }, { scale: 1, duration: 1.5, ease: "power3.out" }, 3.55);
+      .to(q(".pl-intro"), { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 1.45)
+      // Beat 2: a glint crosses the glass while we stand at the door.
+      .fromTo(q(".pl-glint"), { xPercent: -160 }, { xPercent: 260, duration: 1.2, ease: "sine.inOut" }, 1.7)
+      // One unbroken walk: starts as a slow step, ends passing through the doorway.
+      .to(q(".pl-scene"), { scale: push, duration: 2.7, ease: "power3.in" }, 1.75)
+      // The doors swing in while we approach.
+      .to(q(".pl-left"), { rotateY: 92, duration: 1.9, ease: "sine.inOut" }, 2.35)
+      .to(q(".pl-right"), { rotateY: -92, duration: 1.9, ease: "sine.inOut" }, 2.35)
+      .to(q(".pl-shade"), { opacity: 0.7, duration: 1.7, ease: "sine.in" }, 2.45)
+      .fromTo(q(".pl-light"), { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" }, 2.6)
+      .to(q(".pl-light"), { opacity: 0, duration: 0.8, ease: "sine.in" }, 3.6)
+      .to(q(".pl-scene"), { opacity: 0, duration: 0.35, ease: "sine.in" }, 4.15)
+      .add(ready, 3.85);
+    if (hero) tl.fromTo(hero, { scale: 1.06, transformOrigin: "50% 40%" }, { scale: 1, duration: 1.3, ease: "sine.out" }, 3.9);
 
     // Tap anywhere to walk straight in.
-    const skip = () => { if (tl.time() < 2.4) tl.time(2.4); tl.timeScale(1.8); };
+    const skip = () => { if (tl.time() < 1.75) tl.time(1.75); tl.timeScale(1.7); };
     el.addEventListener("pointerdown", skip);
     // Hard stop in case timers are throttled (background tab).
     const t = setTimeout(() => tl.progress(1), 7500);

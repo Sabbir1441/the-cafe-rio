@@ -53,16 +53,17 @@ export default function Receipt({ locale }: { locale: Locale }) {
     const el = paper.current;
     const total = totalRef.current!;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { total.textContent = taka(price, locale); return; }
-    gsap.set(el, { yPercent: -101 });
+    gsap.set(el, { yPercent: -101, rotate: 0, force3D: true });
+    el.style.willChange = "transform";
     total.textContent = taka(regularPrice, locale);
     let tl: gsap.core.Timeline | undefined;
     const cancel = onStage(() => {
       const o = { v: regularPrice };
-      tl = gsap.timeline({ delay: 0.25 })
-        // One smooth feed out of the slot, then the paper settles into a slight tilt.
-        .to(el, { yPercent: 0, duration: 1.6, ease: "power3.out" })
-        .to(el, { rotate: -2.5, duration: 1.1, ease: "power2.out" }, "-=0.7")
-        .to(o, { v: price, duration: 1.3, ease: "power3.out", onUpdate: () => { total.textContent = taka(Math.round(o.v), locale); } }, "-=0.9");
+      tl = gsap.timeline({ delay: 0.2, onComplete: () => { el.style.willChange = "auto"; } })
+        // One continuous feed: the paper slides out of the slot and eases into its tilt.
+        .to(el, { yPercent: 0, rotate: -2.5, duration: 2.2, ease: "power2.out", force3D: true })
+        // Count the price down once the paper is mostly out, so the text isn't repainting mid-slide.
+        .to(o, { v: price, duration: 1.2, ease: "power2.out", onUpdate: () => { total.textContent = taka(Math.round(o.v), locale); } }, 1.3);
     });
     return () => { cancel(); tl?.kill(); };
   }, [day, locale]);
