@@ -91,10 +91,10 @@ export default function Home({ locale }: { locale: Locale }) {
 
       {/* ---------------- Events ---------------- */}
       <section className="py-12 md:py-24">
-        <div className="wrap grid gap-8 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-5">
+        <div className="wrap grid gap-8 md:grid-cols-12 md:items-start md:gap-10">
+          <div className="md:sticky md:top-28 md:col-span-5">
             <SectionHead label={d.nav.events} title={t.eventsTitle} />
-            <Photo src="/images/stations/livesong.webp" alt={locale === "bn" ? "লাইভ গান" : "Live music"} className="hidden aspect-[4/5] md:block" parallax={8} />
+            <Photo src="/images/stations/livesong.webp" alt={locale === "bn" ? "লাইভ গান" : "Live music"} className="hidden aspect-[4/3] md:block" parallax={8} />
           </div>
           <div className="md:col-span-7">
             <ul>

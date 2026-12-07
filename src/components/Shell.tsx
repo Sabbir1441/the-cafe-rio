@@ -67,7 +67,7 @@ export default function Shell({ locale, children }: { locale: Locale; children: 
   return (
     <html lang={locale} className={`${anek.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "(function(d){d.classList.add('js');try{if(sessionStorage.getItem('rio-seen'))d.classList.add('seen');if(sessionStorage.getItem('rio-pt'))d.classList.add('pt-in')}catch(e){}})(document.documentElement)" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(d){d.classList.add('js');var p=location.pathname,home=p==='/'||p==='/en'||p==='/en/';try{var pt=sessionStorage.getItem('rio-pt');if(pt)d.classList.add('pt-in');if(pt||(!home&&sessionStorage.getItem('rio-seen')))d.classList.add('seen')}catch(e){}})(document.documentElement)" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)) }} />
       </head>
       <body>
@@ -80,7 +80,7 @@ export default function Shell({ locale, children }: { locale: Locale; children: 
         <MobileBar locale={locale} />
         <Motion />
         <PageTransition />
-        <Preloader words={locale === "bn" ? ["উত্তরা", "·", "মিরপুর", "·", "বসুন্ধরা"] : ["Uttara", "·", "Mirpur", "·", "Bashundhara"]} />
+        <Preloader locale={locale} />
       </body>
     </html>
   );

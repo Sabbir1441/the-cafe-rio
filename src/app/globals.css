@@ -265,9 +265,8 @@
   /* Scroll progress line under the header. */
   .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-red); transform: scaleX(0); transform-origin: 0 50%; }
 
-  /* Preloader (first visit per session only). */
-  .preloader { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-  .preloader > div { position: absolute; inset: 0; }
+  /* Preloader: the front door (every home load, first page elsewhere). */
+  .preloader { position: fixed; inset: 0; z-index: 100; perspective: 1800px; overflow: hidden; cursor: pointer; }
   html.seen .preloader, html:not(.js) .preloader { display: none; }
 
   /* Page transition curtain. */

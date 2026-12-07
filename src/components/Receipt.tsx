@@ -58,11 +58,11 @@ export default function Receipt({ locale }: { locale: Locale }) {
     let tl: gsap.core.Timeline | undefined;
     const cancel = onStage(() => {
       const o = { v: regularPrice };
-      tl = gsap.timeline({ delay: 0.5 })
-        // Printer feed: short stuttering pushes, like a thermal printer.
-        .to(el, { yPercent: 0, duration: 1.9, ease: "steps(16)" })
-        .to(el, { rotate: -2.5, duration: 0.9, ease: "elastic.out(1, .5)" }, "-=0.1")
-        .to(o, { v: price, duration: 1.3, ease: "power3.out", onUpdate: () => { total.textContent = taka(Math.round(o.v), locale); } }, "-=0.6");
+      tl = gsap.timeline({ delay: 0.25 })
+        // One smooth feed out of the slot, then the paper settles into a slight tilt.
+        .to(el, { yPercent: 0, duration: 1.6, ease: "power3.out" })
+        .to(el, { rotate: -2.5, duration: 1.1, ease: "power2.out" }, "-=0.7")
+        .to(o, { v: price, duration: 1.3, ease: "power3.out", onUpdate: () => { total.textContent = taka(Math.round(o.v), locale); } }, "-=0.9");
     });
     return () => { cancel(); tl?.kill(); };
   }, [day, locale]);
@@ -79,7 +79,7 @@ export default function Receipt({ locale }: { locale: Locale }) {
       </div>
 
       {/* Paper */}
-      <div className="relative -mt-2 overflow-hidden px-[6%] pb-8">
+      <div className="relative -mt-2 overflow-hidden px-[6%] pb-4 md:pb-8">
         <div ref={paper} className="receipt relative origin-top bg-[#fbf8f2] text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.7)]">
           <div className="px-4 pb-3 pt-5 text-center md:px-6 md:pt-7">
             <img src="/brand/logo-dark.png" alt="" className="mx-auto h-5 w-auto md:h-7" />
