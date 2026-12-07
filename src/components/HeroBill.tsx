@@ -45,9 +45,9 @@ export default function HeroBill({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="wrap relative grid gap-6 pb-0 pt-[76px] md:grid-cols-12 md:gap-8 md:pt-[124px] lg:pt-[140px]">
+      <div className="wrap relative grid gap-6 pb-0 pt-[76px] md:grid-cols-12 md:gap-8 md:pt-[clamp(96px,15vh,136px)]">
         {/* Copy */}
-        <div className="hero-copy md:col-span-7 md:pb-12 lg:pb-14">
+        <div className="hero-copy md:col-span-7 md:pb-[clamp(28px,5vh,56px)]">
           <p className="t-label reveal text-paper/55">{t.eyebrow}</p>
           <h1 className="t-hero mt-2 md:mt-5">
             {t.title.map((l, i) => (
@@ -56,20 +56,20 @@ export default function HeroBill({ locale }: { locale: Locale }) {
               </span>
             ))}
           </h1>
-          <p className="reveal mt-4 hidden max-w-xl text-[18px] leading-relaxed text-paper/70 md:block" data-delay="650">{t.lead}</p>
+          <p className="reveal mt-4 hidden max-w-xl text-[clamp(15px,2.1vh,18px)] leading-relaxed text-paper/70 md:block" data-delay="650">{t.lead}</p>
           <div className="reveal mt-3 md:mt-6 [&_.text-ink]:text-paper [&_.text-stone]:text-paper/50" data-delay="750">
             <RotatingDish label={locale === "bn" ? "আজ বুফেতে" : "On the buffet"} dishes={dishes} />
           </div>
-          <div className="reveal mt-4 flex gap-2 md:mt-8 md:gap-3" data-delay="850">
+          <div className="reveal mt-4 flex gap-2 md:mt-[clamp(16px,3vh,32px)] md:gap-3" data-delay="850">
             <Link href={href(locale, "/book/")} className="btn btn-red flex-1 sm:flex-none"><Roll>{t.ctaBook}</Roll><ArrowRight size={16} className="arrow" /></Link>
             <Link href={href(locale, "/menu/")} className="btn btn-line flex-1 border-paper/35 sm:flex-none"><Roll>{t.ctaMenu}</Roll></Link>
           </div>
 
           {/* Facts (desktop) */}
-          <dl className="mt-10 hidden grid-cols-4 border-t border-paper/15 md:grid lg:mt-12">
+          <dl className="mt-[clamp(24px,5vh,48px)] hidden grid-cols-4 border-t border-paper/15 md:grid">
             {t.facts.map((f, i) => (
               <div key={i} className="reveal border-paper/15 pt-4 pr-4 [&:not(:first-child)]:border-l [&:not(:first-child)]:pl-5" data-delay={950 + i * 80}>
-                <dt className="t-num text-[26px] lg:text-[32px]">{i === 1 || i === 3 ? <span data-count>{f.k}</span> : f.k}</dt>
+                <dt className="t-num whitespace-nowrap text-[clamp(20px,min(1.9vw,3.6vh),30px)]">{i === 1 || i === 3 ? <span data-count>{f.k}</span> : f.k}</dt>
                 <dd className="mt-1 text-[13px] text-paper/50">{f.v}</dd>
               </div>
             ))}
@@ -78,8 +78,8 @@ export default function HeroBill({ locale }: { locale: Locale }) {
 
         {/* The bill */}
         <div className="relative md:col-span-5 md:self-end md:pt-4">
-          <Seal locale={locale} className="bill-seal absolute -left-3 -top-3 z-30 h-[108px] w-[108px] md:-left-16 md:top-10 md:h-[170px] md:w-[170px] lg:-left-20 lg:h-[190px] lg:w-[190px]" />
-          <div className="bill-col relative mx-auto max-w-[300px] md:max-w-[400px]">
+          <Seal locale={locale} className="bill-seal absolute -left-3 -top-3 z-30 h-[108px] w-[108px] md:-left-16 md:top-10 md:h-[clamp(120px,19vh,180px)] md:w-[clamp(120px,19vh,180px)] lg:-left-20" />
+          <div className="bill-col relative mx-auto max-w-[300px] md:max-w-[min(380px,44vh)]">
             <Receipt locale={locale} />
           </div>
         </div>

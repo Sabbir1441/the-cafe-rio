@@ -42,7 +42,7 @@ export default function DishTicker({ rows, dark = false }: { rows: string[][]; d
   }, []);
 
   return (
-    <div ref={root} className={`overflow-hidden py-5 md:py-9 ${dark ? "bg-ink text-paper" : ""}`} aria-hidden="true">
+    <div ref={root} className={`overflow-hidden py-4 md:py-6 ${dark ? "bg-ink text-paper" : ""}`} aria-hidden="true">
       {rows.map((row, r) => (
         <div key={r} className={r ? "mt-1 md:mt-2" : ""}>
           <div className="ticker">
@@ -50,10 +50,10 @@ export default function DishTicker({ rows, dark = false }: { rows: string[][]; d
               <span key={copy}>
                 {row.map((name) => (
                   <span key={name} className="inline-flex items-center">
-                    <span className={`px-3 font-[family-name:var(--font-archivo)] text-[34px] font-extrabold uppercase leading-[1.05] tracking-[-0.01em] [font-variation-settings:'wdth'_70] md:px-6 md:text-[88px] ${r % 2 ? `text-transparent [-webkit-text-stroke-width:1px] md:[-webkit-text-stroke-width:1.5px] ${dark ? "[-webkit-text-stroke-color:var(--color-paper)]" : "[-webkit-text-stroke-color:var(--color-ink)]"}` : ""}`}>
+                    <span className={`px-3 font-[family-name:var(--font-archivo)] text-[34px] font-extrabold uppercase leading-[1.05] tracking-[-0.01em] [font-variation-settings:'wdth'_70] md:px-5 md:text-[clamp(40px,min(4.6vw,7.5vh),68px)] ${r % 2 ? `text-transparent [-webkit-text-stroke-width:1px] md:[-webkit-text-stroke-width:1.5px] ${dark ? "[-webkit-text-stroke-color:var(--color-paper)]" : "[-webkit-text-stroke-color:var(--color-ink)]"}` : ""}`}>
                       {name}
                     </span>
-                    <img src="/brand/logo-mark.png" alt="" className="h-6 w-auto shrink-0 md:h-12" />
+                    <img src="/brand/logo-mark.png" alt="" className="h-6 w-auto shrink-0 md:h-9" />
                   </span>
                 ))}
               </span>

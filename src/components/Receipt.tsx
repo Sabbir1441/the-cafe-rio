@@ -93,7 +93,7 @@ export default function Receipt({ locale }: { locale: Locale }) {
           <div className="mx-4 border-t border-dashed border-ink/30 md:mx-6" />
 
           {/* Endless menu roll */}
-          <div className="relative mx-4 h-[150px] overflow-hidden md:mx-6 md:h-[230px] [mask-image:linear-gradient(transparent,#000_18%,#000_82%,transparent)]">
+          <div className="relative mx-4 h-[150px] overflow-hidden md:mx-6 md:h-[clamp(120px,20vh,220px)] [mask-image:linear-gradient(transparent,#000_18%,#000_82%,transparent)]">
             <ul className="receipt-roll py-2 font-receipt text-[11.5px] leading-[1.9] md:text-[13px]">
               {[0, 1].map((copy) =>
                 lines.map((l, i) => (
@@ -120,7 +120,7 @@ export default function Receipt({ locale }: { locale: Locale }) {
             </div>
             <div className="mt-2 flex items-end justify-between border-t-2 border-ink pt-2">
               <span className="text-[13px] font-semibold md:text-[15px]">{bn ? "মোট, জনপ্রতি" : "Total, per person"}</span>
-              <span ref={totalRef} className="t-num text-[34px] tabular-nums md:text-[52px]">{price === null ? " " : taka(price, locale)}</span>
+              <span ref={totalRef} className="t-num text-[34px] tabular-nums md:text-[clamp(36px,5.4vh,50px)]">{price === null ? " " : taka(price, locale)}</span>
             </div>
             <div className="mt-3 h-8 bg-[repeating-linear-gradient(90deg,#16110e_0_2px,transparent_2px_4px,#16110e_4px_5px,transparent_5px_8px,#16110e_8px_11px,transparent_11px_12px)] md:h-10" aria-hidden="true" />
             <p className={`mt-2 text-center text-stone ${bn ? "text-[12px] md:text-[13px]" : "font-receipt text-[10px] uppercase tracking-[.2em] md:text-[11px]"}`}>{bn ? "যত খুশি খান · আবার আসবেন" : "Eat all you like · Come again"}</p>
